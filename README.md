@@ -10,7 +10,7 @@ I build futures execution and order-risk systems, and modernise payment backends
 
 ## Choose a review path
 
-**Trading / execution:** [Execution](https://github.com/pouriajamali/trading-execution-lab) → [FIX recovery](https://github.com/pouriajamali/fix-session-recovery-harness). Inspect retry-safe state first, then the session boundary.
+**Trading / execution:** [Execution](https://github.com/pouriajamali/trading-execution-lab) → [FIX recovery](https://github.com/pouriajamali/fix-session-recovery-harness). Start with a committed request whose reply is lost: recover its original result without counting the same exposure twice, then inspect the session boundary.
 
 **Financial backend:** [Reconciliation ledger](https://github.com/pouriajamali/financial-reconciliation-ledger) → [Contract evolution](https://github.com/pouriajamali/contract-evolution-lab). Inspect durable posting and receipts, then version compatibility.
 
@@ -22,9 +22,11 @@ Start with the decision and its test evidence below each illustration, then open
 
 <a href="https://github.com/pouriajamali/trading-execution-lab"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/showcase/execution-mobile.png"><source media="(max-width: 600px)" srcset="assets/showcase/execution-mobile.gif"><source media="(prefers-reduced-motion: reduce)" srcset="assets/showcase/execution.png"><img src="assets/showcase/execution.gif" width="1000" alt="Trading Execution Lab: Reserve: 9 / 10; Retry: still 9; Next 2: denied"></picture></a>
 
-C# application and tests; Python verification tools. Inspect the transaction that binds order state, the retry receipt and audit outbox.
+C# application and tests; Python verification tools. With 7 of 10 lots in use, reserve 2: exposure becomes 9. If the reply is lost, retrying the same request must leave it at 9. The receipt and audit fact commit with the state; the receipt stays separate from the latest state.
 
-[Try the browser demo](https://pouriajamali.site/demo/operator-panel/) · [Preview][execution-release] · [Decision & tests][execution-design]
+For a focused code review, follow `DurableGate.Apply` and `ReopenAndRetryPreservesOriginalReceiptWithoutNewEffects`. Check the harder case too: a later reservation commits before the old request is retried. Does the retry recover the old receipt without rolling back current state? `HistoricalRetryDoesNotRollbackLaterCommittedState` checks that boundary.
+
+[Try the browser demo](https://pouriajamali.site/demo/operator-panel/) · [Preview][execution-release] · [Architecture case study](https://pouriajamali.site/work/execution-lab/)
 
 ### [Service Reliability Lab](https://github.com/pouriajamali/service-reliability-lab)
 
