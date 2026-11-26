@@ -12,7 +12,7 @@ I build futures execution and order-risk systems, and modernise payment backends
 
 **Trading / execution:** [Execution](https://github.com/pouriajamali/trading-execution-lab) → [FIX recovery](https://github.com/pouriajamali/fix-session-recovery-harness). Start with a committed request whose reply is lost: recover its original result without counting the same exposure twice, then inspect the session boundary.
 
-**Financial backend:** [Reconciliation ledger](https://github.com/pouriajamali/financial-reconciliation-ledger) → [Contract evolution](https://github.com/pouriajamali/contract-evolution-lab). Inspect durable posting and receipts, then version compatibility.
+**Financial backend:** [Reconciliation ledger](https://github.com/pouriajamali/financial-reconciliation-ledger) → [Contract evolution](https://github.com/pouriajamali/contract-evolution-lab). Start with the [Ledger decision and interruption tests](https://github.com/pouriajamali/financial-reconciliation-ledger/blob/v0.1.0-preview.3/docs/CASE-STUDY.md): see what happens when the process is interrupted just before or after commit, then review version compatibility.
 
 ## Four illustrated examples
 
