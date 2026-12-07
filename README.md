@@ -8,6 +8,14 @@ I build futures execution and order-risk systems, and modernise payment backends
 
 [Portfolio](https://pouriajamali.site/) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
 
+## Featured open-source projects
+
+| Project | What to try |
+| --- | --- |
+| [Portfolio Evidence Eval](https://github.com/pouriajamali/portfolio-evidence-eval) | Score evidence citations, consistency and uncertainty separately across 12 synthetic cases. [Run the Python quickstart](https://github.com/pouriajamali/portfolio-evidence-eval#quickstart-from-source). |
+| [TimeLeak](https://github.com/pouriajamali/point-in-time-reference-lab) | Replay the same effective date at two knowledge cutoffs and see when a late correction becomes visible. [Run the offline example](https://github.com/pouriajamali/point-in-time-reference-lab#quick-start-timeleak-110-offline). |
+| [Proof Scope Gallery](https://github.com/pouriajamali/proof-scope-gallery) | Verify a receipt whose signature passes while its request binding fails. [Try the receipt example](https://github.com/pouriajamali/proof-scope-gallery#try-it-signature-pass-request-binding-fail). |
+
 ## Choose a review path
 
 **Trading / execution:** [Execution](https://github.com/pouriajamali/trading-execution-lab) → [FIX recovery](https://github.com/pouriajamali/fix-session-recovery-harness). Start with a committed request whose reply is lost: recover its original result without counting the same exposure twice, then inspect the session boundary.
@@ -63,7 +71,7 @@ Reserve an order, retry the same request, then inspect the exposure limit. The b
 The project catalogue below can be reviewed directly on GitHub. Each repository keeps its code, tests, design decisions and preview downloads together.
 
 <details>
-<summary>All 14 public projects</summary>
+<summary>Original 14 public labs</summary>
 
 ## Trading & connectivity
 
