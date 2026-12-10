@@ -14,6 +14,8 @@ I build futures execution and order-risk systems, and modernise payment backends
 
 **Financial backend:** [Reconciliation ledger](https://github.com/pouriajamali/financial-reconciliation-ledger) → [Contract evolution](https://github.com/pouriajamali/contract-evolution-lab). Start with the [Ledger decision and interruption tests](https://github.com/pouriajamali/financial-reconciliation-ledger/blob/v0.1.0-preview.3/docs/CASE-STUDY.md): see what happens when the process is interrupted just before or after commit, then review version compatibility.
 
+**Payments reliability (.NET 10):** [SEPA Instant late confirmation](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/releases/tag/v1.1.0) replays a late confirmation after restart without a second account movement. [Webhook contract migration](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/releases/tag/v1.1.0) holds the rollout when two valid payloads disagree on authorization versus capture. Rollback keeps existing operation assignments. Both labs use synthetic data.
+
 ## Featured open-source projects
 
 | Project | What to try |
