@@ -4,25 +4,19 @@
 
 **Senior C#/.NET Engineer | Trading Systems & Financial Backend**
 
-I build futures execution and order-risk systems, and modernise payment backends. My work includes TT execution in C#, C++ HFT connectivity development and payment back-office architecture.
+I build futures execution systems in C# and design TT risk controls. At SEP, I owned the payments back-office application architecture and led technical delivery for three developers, including code review and releases.
 
 [Portfolio](https://pouriajamali.site/) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
 
-## Choose a review path
+## Trading and payments labs
 
-**Trading / execution:** [Execution](https://github.com/pouriajamali/trading-execution-lab) → [FIX recovery](https://github.com/pouriajamali/fix-session-recovery-harness). Start with a committed request whose reply is lost: recover its original result without counting the same exposure twice, then inspect the session boundary.
+These are independent projects with synthetic data. Each path starts with a failure you can reproduce.
+
+**Trading / execution:** [C# execution and tests](https://github.com/pouriajamali/trading-execution-lab#start-with-the-implementation) → [FIX recovery](https://github.com/pouriajamali/fix-session-recovery-harness). Start with a committed request whose reply is lost: recover its original result without counting the same exposure twice, then inspect the session boundary. [Read about C++20 book recovery](https://pouriajamali.hashnode.dev/stop-quoting-after-a-sequence-gap-in-c-20).
 
 **Financial backend:** [Reconciliation ledger](https://github.com/pouriajamali/financial-reconciliation-ledger) → [Contract evolution](https://github.com/pouriajamali/contract-evolution-lab). Start with the [Ledger decision and interruption tests](https://github.com/pouriajamali/financial-reconciliation-ledger/blob/v0.1.0-preview.3/docs/CASE-STUDY.md): see what happens when the process is interrupted just before or after commit, then review version compatibility.
 
-**Payments reliability (.NET 10):** [SEPA Instant late confirmation](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/releases/tag/v1.1.0) replays a late confirmation after restart without a second account movement. [Webhook contract migration](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/releases/tag/v1.1.0) holds the rollout when two valid payloads disagree on authorization versus capture. Rollback keeps existing operation assignments. Both labs use synthetic data.
-
-## Featured open-source projects
-
-| Project | What to try |
-| --- | --- |
-| [Portfolio Evidence Eval](https://github.com/pouriajamali/portfolio-evidence-eval) | Score evidence citations, consistency and uncertainty separately across 12 synthetic cases. [Run the Python quickstart](https://github.com/pouriajamali/portfolio-evidence-eval#quickstart-from-source). |
-| [TimeLeak](https://github.com/pouriajamali/point-in-time-reference-lab) | Replay the same effective date at two knowledge cutoffs and see when a late correction becomes visible. [Run the offline example](https://github.com/pouriajamali/point-in-time-reference-lab#quick-start-timeleak-110-offline). |
-| [Proof Scope Gallery](https://github.com/pouriajamali/proof-scope-gallery) | Verify a receipt whose signature passes while its request binding fails. [Try the receipt example](https://github.com/pouriajamali/proof-scope-gallery#try-it-signature-pass-request-binding-fail). |
+**Payments reliability (.NET 10):** [SEPA Instant late confirmation](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/releases/tag/v1.1.0) replays a late confirmation after restart without a second account movement. [Webhook contract migration](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/releases/tag/v1.1.0) holds the rollout when two valid payloads disagree on authorization versus capture. Rollback keeps existing operation assignments. [Read the webhook case](https://dev.to/pouria_jamali/both-webhooks-parsed-was-the-payment-captured-10k2).
 
 ## Four illustrated examples
 
@@ -105,6 +99,14 @@ The project catalogue below can be reviewed directly on GitHub. Each repository 
 | .NET Release Doctor | Static runtime/RID/entry metadata and file-inventory checks without running the target. | [Code](https://github.com/pouriajamali/dotnet-release-doctor) · [Preview][doctor-release] |
 
 </details>
+
+## Research and evidence tools
+
+| Project | What to try |
+| --- | --- |
+| [Portfolio Evidence Eval](https://github.com/pouriajamali/portfolio-evidence-eval) | Score evidence citations, consistency and uncertainty separately across 12 synthetic cases. [Run the Python quickstart](https://github.com/pouriajamali/portfolio-evidence-eval#quickstart-from-source). |
+| [TimeLeak](https://github.com/pouriajamali/point-in-time-reference-lab) | Replay the same effective date at two knowledge cutoffs and see when a late correction becomes visible. [Run the offline example](https://github.com/pouriajamali/point-in-time-reference-lab#quick-start-timeleak-110-offline). |
+| [Proof Scope Gallery](https://github.com/pouriajamali/proof-scope-gallery) | Verify a receipt whose signature passes while its request binding fails. [Try the receipt example](https://github.com/pouriajamali/proof-scope-gallery#try-it-signature-pass-request-binding-fail). |
 
 ## Professional experience
 
