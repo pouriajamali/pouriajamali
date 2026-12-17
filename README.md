@@ -29,7 +29,7 @@ After seeing the results, I kept the review rule and showed every signal. That c
 
 I’d test the full list with analysts first, especially on noisier cases.
 
-[Replay the original comparison in Payment Risk Explanation Eval (H02)](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0) · [Inspect the six cases](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0/fixtures/holdout)
+[Watch the 20-second video](https://pouriajamali.site/writing/payment-alert/) · [Replay the original comparison in Payment Risk Explanation Eval (H02)](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0) · [Inspect the six cases](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0/fixtures/holdout)
 
 <sub>The v0.2.0 demo compares the one-reason alert with saved Codex responses. I added the full list in a separate follow-up.</sub>
 
