@@ -4,19 +4,45 @@
 
 **Senior C#/.NET Engineer | Trading Systems & Financial Backend**
 
-I build futures execution systems in C# and design TT risk controls. At SEP, I owned the payments back-office application architecture and led technical delivery for three developers, including code review and releases.
+I build futures execution systems in C# and design TT risk controls. At SEP, I owned the application architecture for the payments back office and led technical delivery for three developers, including code reviews and releases.
 
 [Portfolio](https://pouriajamali.site/) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
 
-## Trading and payments labs
+## Two C# recovery tests
 
-These are independent projects with synthetic data. Each path starts with a failure you can reproduce.
+These independent labs use synthetic data. Start with a failure and follow it into the test.
+
+| What happened | What must hold |
+| --- | --- |
+| **Trading** · I reserved 3 lots, reserved 2 more, then retried the first request. | [The original receipt still says 3. Current reserved exposure stays at 5.](https://github.com/pouriajamali/trading-execution-lab/blob/main/ExecutionLab.Tests/DurabilityTests.cs#L45-L57) |
+| **Payments** · I stopped a SEPA Instant replay after event 4. The €42 confirmation arrived after the account was restored. | [Recovery matches the uninterrupted replay.](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/blob/main/tests/SepaInstantLab.Tests/UpgradeTests.cs#L38-L50) The [late confirmation](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/blob/main/fixtures/scenarios/late-positive.json) adds no second account movement. |
+
+## Did I need AI or just a better payment alert?
+
+A €340 transfer came up for review in my .NET 10 lab. The alert mentioned a recent credential reset. Had the sender paid this person before?
+
+They had. My alert left that out.
+
+Across six synthetic transfers, my alerts showed 5 of 10 relevant facts. The saved AI responses showed all 10.
+
+After seeing the results, I kept the review rule and showed every signal. That covered all 10 too. The same four transfers stayed in review.
+
+I’d test the full list with analysts first, especially on noisier cases.
+
+[Replay the original comparison in Payment Risk Explanation Eval (H02)](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0) · [Inspect the six cases](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0/fixtures/holdout)
+
+<sub>The v0.2.0 demo compares the one-reason alert with saved Codex responses. I added the full list in a separate follow-up.</sub>
+
+<details>
+<summary><strong>More labs and technical writing</strong> · FIX, ledger recovery, SEPA and webhook migration</summary>
 
 **Trading / execution:** [C# execution and tests](https://github.com/pouriajamali/trading-execution-lab#start-with-the-implementation) → [FIX recovery](https://github.com/pouriajamali/fix-session-recovery-harness). Start with a committed request whose reply is lost: recover its original result without counting the same exposure twice, then inspect the session boundary. [Read about C++20 book recovery](https://pouriajamali.hashnode.dev/stop-quoting-after-a-sequence-gap-in-c-20).
 
 **Financial backend:** [Reconciliation ledger](https://github.com/pouriajamali/financial-reconciliation-ledger) → [Contract evolution](https://github.com/pouriajamali/contract-evolution-lab). Start with the [Ledger decision and interruption tests](https://github.com/pouriajamali/financial-reconciliation-ledger/blob/v0.1.0-preview.3/docs/CASE-STUDY.md): see what happens when the process is interrupted just before or after commit, then review version compatibility.
 
 **Payments reliability (.NET 10):** [SEPA Instant late confirmation](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/releases/tag/v1.1.0) replays a late confirmation after restart without a second account movement. [Webhook contract migration](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/releases/tag/v1.1.0) holds the rollout when two valid payloads disagree on authorization versus capture. Rollback keeps existing operation assignments. [Read the webhook case](https://dev.to/pouria_jamali/both-webhooks-parsed-was-the-payment-captured-10k2).
+
+</details>
 
 ## Four illustrated examples
 
