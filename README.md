@@ -6,7 +6,7 @@
 
 I build futures execution systems in C# and design TT risk controls. At SEP, I owned the application architecture for the payments back office and led technical delivery for three developers, including code reviews and releases.
 
-[Portfolio](https://pouriajamali.site/) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
+[Payments portfolio](https://pouriajamali.site/?area=payments) · [Trading portfolio](https://pouriajamali.site/?area=trading) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
 
 ## Two C# recovery tests
 
@@ -29,7 +29,7 @@ After seeing the results, I kept the review rule and showed every signal. That c
 
 I’d test the full list with analysts first, especially on noisier cases.
 
-[Watch the 20-second video](https://pouriajamali.site/writing/payment-alert/) · [Replay the original comparison in Payment Risk Explanation Eval (H02)](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0) · [Inspect the six cases](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0/fixtures/holdout)
+[Compare how many facts each alert showed](https://pouriajamali.site/writing/payment-alert/) · [Watch the 20-second video on LinkedIn](https://www.linkedin.com/posts/pouria-jamali-a6a04138_did-i-need-ai-or-just-a-better-payment-alert-ugcPost-7539685910423035905-0wXK/) · [Replay the original comparison in Payment Risk Explanation Eval (H02)](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0) · [Inspect the six cases](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0/fixtures/holdout)
 
 <sub>The v0.2.0 demo compares the one-reason alert with saved Codex responses. I added the full list in a separate follow-up.</sub>
 
@@ -140,7 +140,7 @@ The project catalogue below can be reviewed directly on GitHub. Each repository 
 
 **Financial backend:** [SEP back-office modernisation](https://pouriajamali.site/work/payments-modernisation/) · [Payment switch](https://pouriajamali.site/work/payment-switch/)
 
-**Payment devices:** [PC–POS and device protocols](https://pouriajamali.site/work/#work-devices)
+**Payment devices:** [PC–POS and device protocols](https://pouriajamali.site/work/c-pos-protocols/)
 
 The public labs are independent synthetic/offline samples. Runtime requirements, attribution and the scope of each result are documented with the implementation. They are separate from employer systems.
 
