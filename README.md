@@ -8,6 +8,8 @@ I design [risk controls for futures execution in C#](https://pouriajamali.site/w
 
 [Payments portfolio](https://pouriajamali.site/?area=payments) · [Trading portfolio](https://pouriajamali.site/?area=trading) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
 
+**[My release review · What can we safely roll back?](https://github.com/pouriajamali/pouriajamali/blob/main/RELEASE-REVIEW.md)** A €12.50 capture survives a rollback. An order retry returns an old receipt. I explain what I’d stop and what I’d ask the team to verify in two synthetic labs.
+
 ## C# / .NET and C++20 · Start with two failures
 
 **[C# · Retry an order reservation](https://github.com/pouriajamali/trading-execution-lab/blob/0b977653955d58fd0f1e63ad5e8e841c0c931849/ExecutionLab.Tests/DurabilityTests.cs#L45-L57)** — A retry returns the original 3-lot receipt. The current reservation stays at 5.
