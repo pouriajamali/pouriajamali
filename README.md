@@ -26,7 +26,7 @@ The examples above and below use synthetic data. The source links point to the r
 | When is an order book usable after a gap? | [C++20 · Book Replay](https://github.com/pouriajamali/book-replay-lab/blob/7909d6ddf46e5631a0a6c586c47ab994d7b57132/book.hpp) | [Python implementation](https://github.com/pouriajamali/book-replay-lab/blob/7909d6ddf46e5631a0a6c586c47ab994d7b57132/book_replay.py) |
 | Is a payment authorised or captured? | [C# · Webhooks](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/blob/3e33a91172abc3b2fd25872970855dc38e7f484f/src/WebhookLab/Lab.cs) | [Migration checks](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/blob/3e33a91172abc3b2fd25872970855dc38e7f484f/tests/WebhookLab.Checks/Program.cs) |
 
-<sub>Execution, Ledger and FIX also use Python for automation. Their GitHub language summaries exclude selected packaging, CI and launch tools. The separate book-replay-lab includes both C++ and Python implementations.</sub>
+<sub>Execution, Ledger and FIX implement the business rules in C#. Python handles packaging, CI and verification. The separate [book-replay-lab](https://github.com/pouriajamali/book-replay-lab) has both C++ and Python implementations.</sub>
 
 ## Did I need AI or just a better payment alert?
 
