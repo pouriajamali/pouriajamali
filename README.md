@@ -4,18 +4,24 @@
 
 **Senior C#/.NET Engineer | Trading Systems & Financial Backend**
 
-I build futures execution systems in C# and design TT risk controls. At SEP, I owned the application architecture for the payments back office and led technical delivery for three developers, including code reviews and releases.
+I design [risk controls for futures execution in C#](https://pouriajamali.site/work/tt-execution/?area=trading#restart-decision). At SEP, I owned the payments back-office application architecture and [led delivery for three developers](https://pouriajamali.site/work/payments-modernisation/?area=payments#delivery), including code reviews and releases.
 
 [Payments portfolio](https://pouriajamali.site/?area=payments) · [Trading portfolio](https://pouriajamali.site/?area=trading) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
 
-## Two C# recovery tests
+## Code behind the six pinned projects
 
-These independent labs use synthetic data. Start with a failure and follow it into the test.
+These labs use synthetic data. The links open the source at the reviewed revision.
 
-| What happened | What must hold |
-| --- | --- |
-| **Trading** · I reserved 3 lots, reserved 2 more, then retried the first request. | [The original receipt still says 3. Current reserved exposure stays at 5.](https://github.com/pouriajamali/trading-execution-lab/blob/main/ExecutionLab.Tests/DurabilityTests.cs#L45-L57) |
-| **Payments** · I stopped a SEPA Instant replay after event 4. The €42 confirmation arrived after the account was restored. | [Recovery matches the uninterrupted replay.](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/blob/main/tests/SepaInstantLab.Tests/UpgradeTests.cs#L38-L50) The [late confirmation](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/blob/main/fixtures/scenarios/late-positive.json) adds no second account movement. |
+| Decision | Implementation | Check |
+| --- | --- | --- |
+| Can a retry reserve the same lots twice? | [C# · Execution](https://github.com/pouriajamali/trading-execution-lab/blob/0b977653955d58fd0f1e63ad5e8e841c0c931849/ExecutionLab.Persistence/DurableGate.cs) | [Original receipt after restart](https://github.com/pouriajamali/trading-execution-lab/blob/0b977653955d58fd0f1e63ad5e8e841c0c931849/ExecutionLab.Tests/DurabilityTests.cs) |
+| What survives an interrupted payment posting? | [C# · Ledger](https://github.com/pouriajamali/financial-reconciliation-ledger/blob/c815b3fe6ddb7d4a9f3a8bf9452e76775f6927f8/src/Ledger/Store.cs) | [Journal recovery tests](https://github.com/pouriajamali/financial-reconciliation-ledger/blob/c815b3fe6ddb7d4a9f3a8bf9452e76775f6927f8/tests/Ledger.Tests/Program.cs) |
+| What does a FIX session resend after a gap? | [C# · QuickFIX/n](https://github.com/pouriajamali/fix-session-recovery-harness/blob/89e32d95a8c35dc4c508abbaba1f27b72b502ce2/src/SessionHarness/Scenarios.cs) | [Loopback scenarios](https://github.com/pouriajamali/fix-session-recovery-harness/blob/89e32d95a8c35dc4c508abbaba1f27b72b502ce2/tests/SessionHarness.Tests/Program.cs) |
+| Can a late confirmation move €42 again? | [C# · SEPA Instant](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/blob/51def8237e2439ef0af39147c59dcc2d19e88eb6/src/SepaInstantLab/Replay.cs) | [Stop and replay](https://github.com/pouriajamali/sepa-instant-late-confirmation-lab/blob/51def8237e2439ef0af39147c59dcc2d19e88eb6/tests/SepaInstantLab.Tests/UpgradeTests.cs) |
+| When is an order book usable after a gap? | [C++20 · Book Replay](https://github.com/pouriajamali/book-replay-lab/blob/7909d6ddf46e5631a0a6c586c47ab994d7b57132/book.hpp) | [Python implementation](https://github.com/pouriajamali/book-replay-lab/blob/7909d6ddf46e5631a0a6c586c47ab994d7b57132/book_replay.py) |
+| Is a payment authorised or captured? | [C# · Webhooks](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/blob/3e33a91172abc3b2fd25872970855dc38e7f484f/src/WebhookLab/Lab.cs) | [Migration checks](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/blob/3e33a91172abc3b2fd25872970855dc38e7f484f/tests/WebhookLab.Checks/Program.cs) |
+
+<sub>Execution, Ledger and FIX also use Python for automation. Their GitHub language summaries exclude selected packaging, CI and launch tools. Book Replay includes both implementations.</sub>
 
 ## Did I need AI or just a better payment alert?
 
