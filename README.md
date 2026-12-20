@@ -6,7 +6,7 @@
 
 At HMH, I design [risk controls for futures execution in C#](https://pouriajamali.site/work/tt-execution/?area=trading#restart-decision). At SEP, I owned the payments back-office application architecture and [led delivery for three developers](https://pouriajamali.site/work/payments-modernisation/?area=payments#delivery), including code reviews and releases.
 
-I’m also a PhD student in Mathematical Engineering, Statistics and Operations Research (IMEIO) at Universidad Politécnica de Madrid (UPM). My research focuses on federated learning.
+I’m also a PhD student in Mathematical Engineering, Statistics and Operations Research (IMEIO) at Universidad Politécnica de Madrid (UPM). My planned research with Dr. Irina Arévalo focuses on **Federated Learning and Distributed Financial AI Systems**.
 
 [Payments portfolio](https://pouriajamali.site/?area=payments) · [Trading portfolio](https://pouriajamali.site/?area=trading) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
 
