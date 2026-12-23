@@ -2,6 +2,8 @@
 
 # Pouria Jamali
 
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 **Senior C#/.NET Engineer | Trading Systems & Financial Backend**
 
 At HMH, I design [risk controls for futures execution in C#](https://pouriajamali.site/work/tt-execution/?area=trading#restart-decision). At SEP, I owned the payments back-office application architecture and [led delivery for three developers](https://pouriajamali.site/work/payments-modernisation/?area=payments#delivery), including code reviews and releases.
@@ -11,6 +13,8 @@ I’m also a PhD student in Mathematical Engineering, Statistics and Operations 
 [Payments portfolio](https://pouriajamali.site/?area=payments) · [Trading portfolio](https://pouriajamali.site/?area=trading) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
 
 **[My release review · What can we safely roll back?](https://github.com/pouriajamali/pouriajamali/blob/main/RELEASE-REVIEW.md)** A €12.50 capture survives a rollback. An order retry returns an old receipt. I explain what I’d stop and what I’d ask the team to verify in two synthetic labs.
+
+**[Offline card acceptance](https://github.com/pouriajamali/offline-card-acceptance-lab/releases/tag/v1.0.0)** · Four tills share a €1,000 limit. When only eight of ten payments get an approval, how many new €25 purchases can the store accept during a second outage?
 
 ## C# / .NET and C++20 · Start with two failures
 
@@ -203,3 +207,5 @@ The public labs are independent synthetic/offline samples. Runtime requirements,
 [admission-case]: https://github.com/pouriajamali/data-admission-gate/blob/v0.1.0-preview.3/README.md
 [admission-design]: https://github.com/pouriajamali/data-admission-gate/blob/v0.1.0-preview.3/docs/COMPARISON.md
 <!-- evidence-release-links:end -->
+
+GitHub Actions is disabled. Workflow links describe earlier runs or configuration. Use the local checks above for this revision.
