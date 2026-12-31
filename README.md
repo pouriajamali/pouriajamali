@@ -8,9 +8,33 @@
 
 At HMH, I design [risk controls for futures execution in C#](https://pouriajamali.site/work/tt-execution/?area=trading#restart-decision). At SEP, I owned the payments back-office application architecture and [led delivery for three developers](https://pouriajamali.site/work/payments-modernisation/?area=payments#delivery), including code reviews and releases.
 
-I’m also a PhD student in Mathematical Engineering, Statistics and Operations Research (IMEIO) at Universidad Politécnica de Madrid (UPM). My planned research with Dr. Irina Arévalo focuses on **Federated Learning and Distributed Financial AI Systems**.
+I’m also a PhD student in Mathematical Engineering, Statistics and Operations Research (IMEIO) at Universidad Politécnica de Madrid (UPM). I plan to study distributed financial systems with Dr. Irina Arévalo.
 
 [Payments portfolio](https://pouriajamali.site/?area=payments) · [Trading portfolio](https://pouriajamali.site/?area=trading) · [Resumes & Contact](https://pouriajamali.site/resumes/) · [LinkedIn](https://www.linkedin.com/in/pouria-jamali-a6a04138/)
+
+## Two decisions you can replay
+
+### Payments · Was €12.50 captured?
+
+Both webhooks parse. One says `capture` and the other says `authorization`. The JSON report puts `pay-A` in review for `action-mismatch` and records **zero captures**.
+
+[Run the C# example](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/tree/0cb7daa9d800d9e8b153400e45a66bc7df21ee3c#quickstart) · [Download source](https://github.com/pouriajamali/payment-webhook-contract-migration-lab/archive/0cb7daa9d800d9e8b153400e45a66bc7df21ee3c.zip) · [Read *Both webhooks parsed. Was the payment captured?*](https://dev.to/pouria_jamali/both-webhooks-parsed-was-the-payment-captured-10k2)
+
+### Markets · When can the book quote again?
+
+Update 103 arrives after 101. In the CSV, follow the four empty quote fields until a valid snapshot restores the book.
+
+```text
+101  bid 100 / ask 102
+103  gap → quotes withheld
+104  valid snapshot → bid 98 / ask 103
+```
+
+[Run the C++20 example](https://github.com/pouriajamali/cpp-order-book-replay/tree/f57fac77c7f6ca721be975e01995e01deecfa24f#quickstart) · [Download source](https://github.com/pouriajamali/cpp-order-book-replay/archive/f57fac77c7f6ca721be975e01995e01deecfa24f.zip) · [Read *Stop Quoting After a Sequence Gap in C++20*](https://pouriajamali.hashnode.dev/stop-quoting-after-a-sequence-gap-in-c-20)
+
+Both examples run locally on synthetic inputs. Open either quickstart for the commands and expected output. Exit code 0 means the replay completed, even when the payment needs review or quotes are unavailable.
+
+<sub>[Pouria Jamali](https://github.com/pouriajamali) · [Commands and expected results (JSON)](https://github.com/pouriajamali/pouriajamali/blob/v1.0.0/examples.json) · [Profile guide v1.0.0](https://github.com/pouriajamali/pouriajamali/releases/tag/v1.0.0)</sub>
 
 **[My release review · What can we safely roll back?](https://github.com/pouriajamali/pouriajamali/blob/main/RELEASE-REVIEW.md)** A €12.50 capture survives a rollback. An order retry returns an old receipt. I explain what I’d stop and what I’d ask the team to verify in two synthetic labs.
 
@@ -36,21 +60,21 @@ The examples above and below use synthetic data. The source links point to the r
 
 <sub>Execution, Ledger and FIX implement the business rules in C#. Python handles packaging, CI and verification. The separate [book-replay-lab](https://github.com/pouriajamali/book-replay-lab) has both C++ and Python implementations.</sub>
 
-## Did I need AI or just a better payment alert?
+## What did a one-line payment alert leave out?
 
 A €340 transfer came up for review in my .NET 10 lab. The alert mentioned a recent credential reset. Had the sender paid this person before?
 
 They had. My alert left that out.
 
-Across six synthetic transfers, my alerts showed 5 of 10 relevant facts. The saved AI responses showed all 10.
+Across six synthetic transfers, the alerts showed 5 of 10 relevant facts.
 
-After seeing the results, I kept the review rule and showed every signal. That covered all 10 too. The same four transfers stayed in review.
+I kept the review rule and changed the alert to list every signal. It now showed all 10 facts. The same four transfers stayed in review.
 
 I’d test the full list with analysts first, especially on noisier cases.
 
 [Compare how many facts each alert showed](https://pouriajamali.site/writing/payment-alert/) · [Watch the 20-second video on LinkedIn](https://www.linkedin.com/posts/pouria-jamali-a6a04138_did-i-need-ai-or-just-a-better-payment-alert-ugcPost-7539685910423035905-0wXK/) · [Replay the original comparison in Payment Risk Explanation Eval (H02)](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0) · [Inspect the six cases](https://github.com/pouriajamali/payment-risk-explanation-eval/tree/v0.2.0/fixtures/holdout)
 
-<sub>The v0.2.0 demo compares the one-reason alert with saved Codex responses. I added the full list in a separate follow-up.</sub>
+<sub>The v0.2.0 demo preserves the original comparison. I tested the full list separately.</sub>
 
 <details>
 <summary><strong>More labs and technical writing</strong> · FIX, ledger recovery, SEPA and webhook migration</summary>
